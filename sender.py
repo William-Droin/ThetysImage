@@ -90,22 +90,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-
-vllm bench serve \
-  --backend openai-chat \
-  --base-url http://127.0.0.1:18000 \
-  --endpoint /v1/chat/completions \
-  --model nvidia/MiniMax-M2.7-NVFP4 \
-  --dataset-name random \
-  --num-prompts 20 \
-  --random-input-len 32240 \
-  --random-output-len 2560 \
-  --request-rate inf \
-  --max-concurrency 12 \
-  --percentile-metrics ttft,tpot,itl,e2el \
-  --metric-percentiles 50,90,95,99 \
-  --save-result \
-  --result-dir ./bench_results
-
-tail -n 200 /var/log/portal/vllm.log
